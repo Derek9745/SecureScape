@@ -1,5 +1,4 @@
-import { useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import './Load.css';
 
 const saveSlots = [
@@ -8,39 +7,39 @@ const saveSlots = [
   { id: '3', label: 'Save Slot 3' },
 ];
 
-
 function SaveSlots() {
-const navigate = useNavigate();
+  return (
+    <div className="loadPage">
+      <header className="loadHeader">
+        <h1>Securescape</h1>
 
-return (
-<div className="viewWrapper">
-<button
-className="returnButton menuButton"
-onClick={() => navigate('/App')}
->
-Return To Game
-</button>
+        <Link to="/App" className="loadBackButton">
+          Back to main
+        </Link>
+      </header>
 
-  <div className="saveListContainer">
-    {saveSlots.map((saveFile) => (
-      <div key={saveFile.id} className="saveItem">
-        <div className="saveHeaderRow">
-          <div className="saveLabel">
-            <span>{saveFile.label}</span>
-          </div>
-        </div>
+      <main className="loadContent">
+        <h2>Load / Save</h2>
+        <p className="loadSubtitle">Choose a save slot.</p>
 
-        <div className="saveDescription">
-          <p>Default save slot</p>
-        </div>
-        <button>Load File</button>
-        <button>Save Game</button>
-      </div>
-    ))}
-  </div>
-</div>
+        <section className="saveListContainer">
+          {saveSlots.map((saveFile) => (
+            <div key={saveFile.id} className="saveItem">
+              <div className="saveInfo">
+                <p className="saveLabel">{saveFile.label}</p>
+                <p className="saveDescription">Default save slot</p>
+              </div>
 
-);
+              <div className="saveActions">
+                <button className="loadButton">Load file</button>
+                <button className="saveButton">Save game</button>
+              </div>
+            </div>
+          ))}
+        </section>
+      </main>
+    </div>
+  );
 }
 
 export default SaveSlots;

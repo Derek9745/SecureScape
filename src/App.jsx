@@ -5,11 +5,10 @@ import Signup from './Signup'
 import UserProfile from './UserProfile'
 import CheckList from './CheckList'
 import { useEffect, useRef,useState} from 'react'
-import { useNavigate } from 'react-router-dom'
 import * as THREE from 'three'
 import Email_phishing from './Email_phishing'
 import "bootstrap/dist/css/bootstrap.min.css";
-
+import { useNavigate, useLocation } from 'react-router-dom'
 
 
 
@@ -18,6 +17,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 export default function App() {
   const mountRef = useRef(null)
   const navigate = useNavigate()
+  const location = useLocation()
 
   useEffect(() => {
     // 1. Scene, Camera, and Renderer
@@ -112,7 +112,7 @@ export default function App() {
     <div className = "upperMenuBar">
       <h3>Securescape</h3>
       <div className="upperMenuBarVBox">
-        <button className="menuButton" onClick={() => navigate('/profile')}><div>User Profile</div></button>
+        <button className="menuButton" onClick={() => navigate('/profile', { state: location.state })}><div>User Profile</div></button>
         <button className="menuButton" onClick={() => navigate('/leaderboard')}><div>LeaderBoard</div></button>
         <button className="menuButton" onClick={() => navigate('/Load')}><div>Load/Save</div></button>
         <button className="menuButton" onClick={() => navigate('/Checklist')}><div>Challenges Completed List</div></button>

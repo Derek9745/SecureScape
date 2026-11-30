@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from './supabase';
 import ScoreItem from './ScoreItem';
 import './Leaderboard.css';
@@ -32,6 +33,9 @@ const Leaderboard = () => {
     <div className="leaderboard">
       <header className="leaderboardHeader">
         <h1>Securescape</h1>
+        <Link to="/App" className="backLink">
+          Back to main
+        </Link>
       </header>
 
       <main className="leaderboardContent">

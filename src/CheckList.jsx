@@ -1,38 +1,47 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import './CheckList.css';
 import { challenges, getCompleted } from './challenges';
 
 function CheckList() {
-  const navigate = useNavigate();
   const [completed] = useState(getCompleted);
+  const doneCount = challenges.filter((c) => completed.includes(c.id)).length;
 
   return (
-    <div className="viewWrapper">
-      <button className="returnButton menuButton" onClick={() => navigate('/App')}>
-        Return To Game
-      </button>
+    <div className="checklistPage">
+      <header className="checklistHeader">
+        <h1>Securescape</h1>
 
-      <div className="puzzleListContainer">
-        {challenges.map((puzzle) => {
-          const isChecked = completed.includes(puzzle.id);
-          return (
-            <div key={puzzle.id} className="puzzleItem">
-              <div className="puzzleHeaderRow">
-                <div className="puzzleLabel">
-                  <input type="checkbox" checked={isChecked} readOnly />
-                  <span>{puzzle.title}</span>
+        <Link to="/App" className="checklistBackButton">
+          Back to main
+        </Link>
+      </header>
+
+      <main className="checklistContent">
+        <h2>Challenges completed</h2>
+        <p className="checklistSubtitle">
+          {doneCount} of {challenges.length} done
+        </p>
+
+        <section className="puzzleListContainer">
+          {challenges.map((puzzle) => {
+            const isChecked = completed.includes(puzzle.id);
+            return (
+              <div key={puzzle.id} className="puzzleItem">
+                <span
+                  className={`checkBox ${isChecked ? 'done' : ''}`}
+                  role="img"
+                  aria-label={isChecked ? 'Completed' : 'Not completed'}
+                />
+                <div className="puzzleInfo">
+                  <p className="puzzleLabel">{puzzle.title}</p>
+                  <p className="puzzleDescription">{puzzle.concept}</p>
                 </div>
-
               </div>
-              <div className="puzzleDescription">
-                <p>{puzzle.concept}</p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
+            );
+          })}
+        </section>
+      </main>
     </div>
   );
 }

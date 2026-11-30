@@ -37,6 +37,24 @@
 }
 
 
+.leaderboard .backLink {
+  padding: 12px 18px;
+  background: var(--accent);
+  border-radius: 4px;
+  color: var(--bg);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.leaderboard .backLink:hover,
+.leaderboard .backLink:focus-visible {
+  background: #3ee845;
+  color: var(--bg);
+}
+
+/* Content (centered) */
 .leaderboardContent {
   flex: 1;
   display: flex;
@@ -53,7 +71,7 @@
   text-align: center;
 }
 
-
+/* Card */
 .leaderboardCard {
   width: 100%;
   max-width: 640px;
@@ -65,7 +83,7 @@
   text-align: left;
 }
 
-
+/* Column labels */
 .leaderboardColumns {
   display: flex;
   align-items: center;
@@ -86,7 +104,7 @@
   flex: 1;
 }
 
-
+/* Rows */
 .scoreItem {
   display: flex;
   align-items: center;
@@ -112,7 +130,7 @@
   text-align: right;
 }
 
-
+/* Top three */
 .scoreItem:nth-child(-n + 3) .scoreRank {
   color: var(--accent);
 }
@@ -132,7 +150,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-
+/* Empty and error states */
 .leaderboardEmpty {
   margin: 0;
   padding: 48px 32px;

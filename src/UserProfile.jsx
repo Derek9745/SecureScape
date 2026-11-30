@@ -1,32 +1,33 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import './UserProfile.css'
 
 export default function UserProfile() {
-  const navigate = useNavigate()
+  const location = useLocation()
+
+  // The logged-in user is passed in from the login page
+  const user = location.state?.user
+  const username = user?.username ?? 'Player'
+  const email = user?.email ?? ''
+  const initials = username.slice(0, 2).toUpperCase()
 
   return (
     <div className="profilePage">
       <header className="profileHeader">
         <h1>Securescape</h1>
 
-        <button
-          className="profileButton"
-          onClick={() => navigate('/App')}
-        >
-          Go to Game Dashboard
-        </button>
+        <Link to="/App" className="profileLink">
+          Back to main
+        </Link>
       </header>
 
       <main className="profileContent">
         <h2>Your User Profile</h2>
-        <p className="profileSubtitle">
-          Player Information
-        </p>
+        <p className="profileSubtitle">Player information</p>
 
         <section className="profileCard">
-          <div className="avatar">JD</div>
-          <h3>Jane Doe</h3>
-          <p>@cool_player445</p>
+          <div className="avatar">{initials}</div>
+          <h3>{username}</h3>
+          {email && <p>{email}</p>}
         </section>
 
         <section className="statsGrid">
@@ -37,12 +38,12 @@ export default function UserProfile() {
 
           <div className="statCard">
             <h3>0</h3>
-            <p>Achivement Points</p>
+            <p>Achievement points</p>
           </div>
 
           <div className="statCard">
             <h3>0</h3>
-            <p>Challenges Completed</p>
+            <p>Challenges completed</p>
           </div>
         </section>
       </main>
