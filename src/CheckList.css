@@ -1,104 +1,209 @@
-.checklistPage {
-  --bg: #0b1020;
-  --surface: #14141e;
-  --border: #444;
-  --text: #ffffff;
-  --muted: #9aa6bf;
+
+.checklistOverlay {
+  --bg: #101216;
+  --surface: #191d23;
+  --surface-hover: #222831;
+  --border: #303640;
+  --text: #e5e7eb;
+  --muted: #a1aab8;
   --accent: #19dc20;
-  --accent-hover: #3ee845;
 
   position: fixed;
   inset: 0;
   z-index: 1000;
+
   display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+
+  animation: overlayFadeIn 0.2s ease;
 }
 
-.checklistPage * {
+.checklistOverlay * {
   box-sizing: border-box;
 }
 
+.checklistHUD {
+  width: min(760px, 100%);
+  height: min(750px, calc(100vh - 48px));
+  max-height: calc(100vh - 48px);
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: rgba(16, 18, 22, 0.98);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65);
+
+  animation: hudAppear 0.25s ease;
+}
 
 .checklistHeader {
+  flex: 0 0 auto;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 40px;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-}
 
-.checklistHeader h1 {
+  padding: 20px 28px;
+
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.checklistHeader h2 {
   margin: 0;
   color: var(--accent);
-  font-size: 26px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 
-
-.checklistPage .checklistBackButton {
-  padding: 12px 18px;
-  background: var(--accent);
-  border-radius: 4px;
-  color: var(--bg);
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.3s ease;
+.checklistStatus {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
 }
 
-.checklistPage .checklistBackButton:hover,
-.checklistPage .checklistBackButton:focus-visible {
-  background: var(--accent-hover);
-  color: var(--bg);
-}
+.checklistClose {
+  width: 36px;
+  height: 36px;
 
-
-.checklistContent {
-  flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 40px 24px;
-  text-align: center;
+
+  background: transparent;
+  color: #ffffff;
+
+  border: 1px solid var(--border);
+  border-radius: 4px;
+
+  font-size: 1.7rem;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.checklistContent h2 {
-  margin: 0 0 10px;
-  font-size: 2.25rem;
+.checklistClose:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface-hover);
 }
 
-.checklistSubtitle {
-  margin: 0 0 32px;
+.checklistContent {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  padding: 24px 28px;
+}
+.checklistTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.checklistTitleRow h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 1.5rem;
+}
+
+.checklistTitleRow p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.completionCounter {
+  white-space: nowrap;
   color: var(--muted);
   font-size: 1.1rem;
 }
 
-
-.puzzleListContainer {
-  width: 100%;
-  max-width: 640px;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: 10px;
-  text-align: left;
+.completionCounter span:first-child {
+  color: var(--accent);
+  font-size: 1.7rem;
+  font-weight: 700;
 }
 
+/* Progress bar */
+.progressTrack {
+  width: 100%;
+  height: 5px;
+  margin-bottom: 24px;
+
+  overflow: hidden;
+
+  background: #303640;
+  border-radius: 4px;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(25, 220, 32, 0.4);
+  transition: width 0.3s ease;
+}
+
+.puzzleListContainer {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 8px 12px 16px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #19dc20 #191d23;
+}
+
+.puzzleListContainer::-webkit-scrollbar {
+  width: 7px;
+}
+
+.puzzleListContainer::-webkit-scrollbar-track {
+  background: #191d23;
+}
+
+.puzzleListContainer::-webkit-scrollbar-thumb {
+  background: #303640;
+  border-radius: 4px;
+}
+
+.puzzleListContainer::-webkit-scrollbar-thumb:hover {
+  background: #19dc20;
+}
 
 .puzzleItem {
   display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  padding: 24px 32px;
+  align-items: center;
+  gap: 16px;
+
+  padding: 18px 20px;
+
   border-bottom: 1px solid var(--border);
-  transition: background-color 0.3s ease;
+  transition: background-color 0.2s ease;
 }
 
 .puzzleItem:last-child {
@@ -106,18 +211,19 @@
 }
 
 .puzzleItem:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-hover);
 }
 
-
+/* Completion checkbox */
 .checkBox {
   position: relative;
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  margin-top: 1px;
-  border: 2px solid var(--border);
-  border-radius: 4px;
+  flex: 0 0 22px;
+
+  width: 22px;
+  height: 22px;
+
+  border: 1px solid #59616e;
+  border-radius: 3px;
 }
 
 .checkBox.done {
@@ -127,39 +233,85 @@
 
 .checkBox.done::after {
   content: '';
+
   position: absolute;
-  left: 7px;
+  left: 6px;
   top: 2px;
+
   width: 6px;
   height: 12px;
-  border: solid var(--bg);
-  border-width: 0 3px 3px 0;
+
+  border: solid #101216;
+  border-width: 0 2px 2px 0;
+
   transform: rotate(45deg);
+}
+
+/* Challenge information */
+.puzzleInfo {
+  flex: 1;
+  min-width: 0;
 }
 
 .puzzleLabel {
   margin: 0 0 4px;
   color: var(--text);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .puzzleDescription {
   margin: 0;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 0.85rem;
 }
 
-@media (max-width: 700px) {
+/* Pending / complete labels */
+.puzzleStatus {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.puzzleStatus.complete {
+  color: var(--accent);
+}
+
+/* Animations */
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hudAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (max-width: 600px) {
+  .checklistOverlay {
+    padding: 12px;
+  }
+
+  .checklistHUD {
+    height: calc(100vh - 24px);
+    max-height: calc(100vh - 24px);
+  }
+
   .checklistHeader {
     padding: 16px 20px;
   }
 
-  .checklistContent h2 {
-    font-size: 1.6rem;
-  }
-
-  .puzzleItem {
+  .checklistContent {
     padding: 20px;
   }
+
+  
 }

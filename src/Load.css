@@ -1,26 +1,51 @@
-.loadPage {
-  /* Same palette as the other screens */
-  --bg: #0b1020;
-  --surface: #14141e;
-  --border: #444;
-  --text: #ffffff;
-  --muted: #9aa6bf;
+
+.loadOverlay {
+  --bg: #101216;
+  --surface: #191d23;
+  --surface-hover: #222831;
+  --border: #303640;
+  --text: #e5e7eb;
+  --muted: #a1aab8;
   --accent: #19dc20;
-  --accent-hover: #3ee845;
 
   position: fixed;
   inset: 0;
   z-index: 1000;
+
   display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+
+  animation: loadOverlayFade 0.2s ease;
 }
 
-.loadPage * {
+.loadOverlay * {
   box-sizing: border-box;
+}
+
+.loadHUD {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(650px, calc(100vh - 48px));
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: rgba(16, 18, 22, 0.98);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65);
+
+  animation: loadHUDAppear 0.25s ease;
 }
 
 /* Header */
@@ -28,79 +53,97 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 40px;
+
+  padding: 20px 28px;
+
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
 }
 
-.loadHeader h1 {
+.loadHeader h2 {
   margin: 0;
   color: var(--accent);
-  font-size: 26px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 
-/* Back to main (green button, no grow on hover) */
-.loadPage .loadBackButton {
-  padding: 12px 18px;
-  background: var(--accent);
-  border-radius: 4px;
-  color: var(--bg);
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.3s ease;
+.loadStatus {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
 }
 
-.loadPage .loadBackButton:hover,
-.loadPage .loadBackButton:focus-visible {
-  background: var(--accent-hover);
-  color: var(--bg);
-}
+.loadClose {
+  width: 36px;
+  height: 36px;
 
-/* Content (centered) */
-.loadContent {
-  flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 40px 24px;
-  text-align: center;
+
+  background: transparent;
+  color: #ffffff;
+
+  border: 1px solid var(--border);
+  border-radius: 4px;
+
+  font-size: 1.7rem;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.loadContent h2 {
-  margin: 0 0 10px;
-  font-size: 2.25rem;
+.loadClose:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface-hover);
 }
 
-.loadSubtitle {
-  margin: 0 0 32px;
+/* Main content */
+.loadContent {
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.loadTitleRow {
+  margin-bottom: 24px;
+}
+
+.loadTitleRow h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 1.5rem;
+}
+
+.loadTitleRow p {
+  margin: 0;
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 0.9rem;
 }
 
-/* Card holding the save slots */
+/* Save slots */
 .saveListContainer {
   width: 100%;
-  max-width: 640px;
   overflow: hidden;
+
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: 10px;
-  text-align: left;
+  border-radius: 4px;
 }
 
-/* One row per slot */
 .saveItem {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 24px 32px;
+  gap: 16px;
+
+  padding: 20px;
+
   border-bottom: 1px solid var(--border);
-  transition: background-color 0.3s ease;
+  transition: background-color 0.2s ease;
 }
 
 .saveItem:last-child {
@@ -108,38 +151,68 @@
 }
 
 .saveItem:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-hover);
+}
+
+/* Slot number */
+.saveSlotNumber {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--accent);
+  background: rgba(25, 220, 32, 0.08);
+
+  border: 1px solid rgba(25, 220, 32, 0.35);
+  border-radius: 4px;
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Save information */
+.saveInfo {
+  flex: 1;
+  min-width: 0;
 }
 
 .saveLabel {
   margin: 0 0 4px;
   color: var(--text);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .saveDescription {
   margin: 0;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 0.85rem;
 }
 
+/* Action buttons */
 .saveActions {
   display: flex;
   gap: 10px;
   flex-shrink: 0;
 }
 
-/* Buttons */
 .loadButton,
 .saveButton {
-  padding: 12px 18px;
+  min-width: 78px;
+  padding: 9px 14px;
+
   border: 1px solid var(--accent);
   border-radius: 4px;
-  font-size: 1rem;
+
+  font-size: 0.85rem;
   font-weight: 600;
+
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: 0.2s ease;
 }
 
 .loadButton {
@@ -147,10 +220,8 @@
   color: var(--bg);
 }
 
-.loadButton:hover,
-.loadButton:focus-visible {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+.loadButton:hover {
+  background: #3ee845;
 }
 
 .saveButton {
@@ -158,28 +229,53 @@
   color: var(--accent);
 }
 
-.saveButton:hover,
-.saveButton:focus-visible {
+.saveButton:hover {
   background: rgba(25, 220, 32, 0.12);
 }
 
-@media (max-width: 700px) {
+/* Animations */
+@keyframes loadOverlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes loadHUDAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .loadOverlay {
+    padding: 12px;
+  }
+
+  .loadHUD {
+    max-height: calc(100vh - 24px);
+  }
+
   .loadHeader {
     padding: 16px 20px;
   }
 
-  .loadContent h2 {
-    font-size: 1.6rem;
+  .loadContent {
+    padding: 20px;
   }
 
   .saveItem {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 20px;
+    flex-wrap: wrap;
+    padding: 15px;
   }
 
   .saveActions {
     width: 100%;
+    padding-left: 54px;
   }
 
   .saveActions button {

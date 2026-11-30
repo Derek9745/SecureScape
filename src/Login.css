@@ -1,9 +1,11 @@
+
 .LoginPage {
-  --bg: #0b1020;
-  --surface: #14141e;
-  --border: #444;
-  --text: #ffffff;
-  --muted: #9aa6bf;
+  --bg: #101216;
+  --surface: #191d23;
+  --surface-hover: #20262d;
+  --border: #303640;
+  --text: #e5e7eb;
+  --muted: #a1aab8;
   --accent: #19dc20;
   --accent-hover: #3ee845;
   --danger: #ff6b6b;
@@ -16,28 +18,36 @@
   overflow-y: auto;
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.2px;
 }
 
 .LoginPage * {
   box-sizing: border-box;
 }
 
+/* Header */
 
 .LoginHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 40px;
+  min-height: 100px;
+  padding: 0 35px;
+  background: rgba(16, 18, 22, 0.96);
   border-bottom: 1px solid var(--border);
 }
 
 .LoginHeader h1 {
   margin: 0;
   color: var(--accent);
-  font-size: 26px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
+/* Main content */
 
 .LoginContent {
   flex: 1;
@@ -56,12 +66,16 @@
   max-width: 640px;
 }
 
+/* Typewriter title */
 
 .LoginPage .LoginTitle {
-  width: 21ch; 
+  width: 21ch;
   max-width: 100%;
   margin: 0 auto 12px;
-  font-size: 2.25rem;
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 1px;
   text-align: left;
 }
 
@@ -71,19 +85,23 @@
   overflow: hidden;
   white-space: nowrap;
   vertical-align: top;
-  border-right: 1px solid;
+  border-right: 1px solid var(--accent);
 
   animation:
     loginTyping 1.5s steps(21, end) forwards,
     loginBlink 1s step-end infinite;
 }
 
+/* Subtitle */
+
 .LoginSubtitle {
   margin: 0 0 32px;
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
+/* Login card entrance animation */
 
 .LoginSubtitle,
 .LoginCard {
@@ -92,79 +110,89 @@
   animation: loginShow 0.5s ease 1.5s forwards;
 }
 
+/* Login card */
 
 .LoginCard {
-  padding: 56px 64px;
+  padding: 48px 56px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: 10px;
+  border-top: 2px solid var(--accent);
+  border-radius: 4px;
   text-align: left;
 }
 
 .LoginCard .form-label {
   margin-bottom: 8px;
   color: var(--text);
-  font-size: 1.1rem;
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: 0.3px;
 }
 
 .username_box,
 .password_box {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
+/* Input fields */
 
 .LoginCard .form-control {
-  padding: 16px 18px;
+  padding: 14px 16px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 3px;
   color: var(--text);
-  font-size: 1.1rem;
+  font-family: inherit;
+  font-size: 14px;
 }
 
 .LoginCard .form-control::placeholder {
-  color: #5f6b85;
+  color: #687386;
 }
 
 .LoginCard .form-control:focus {
   background: var(--bg);
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(25, 220, 32, 0.25);
+  box-shadow: 0 0 0 2px rgba(25, 220, 32, 0.12);
   color: var(--text);
 }
 
+/* Submit button */
 
 .LoginPage .SubmitLoginButton {
   width: 100%;
-  padding: 16px;
-  background: var(--accent);
-  border: none;
-  border-radius: 8px;
-  color: var(--bg);
-  font-size: 1.2rem;
-  font-weight: 700;
-  transition: all 0.3s ease;
+  padding: 13px 16px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
 }
 
 .LoginPage .SubmitLoginButton:hover,
 .LoginPage .SubmitLoginButton:focus-visible,
 .LoginPage .SubmitLoginButton:active {
-  background: var(--accent-hover);
-  color: var(--bg);
+  background: rgba(25, 220, 32, 0.12);
+  border-color: var(--accent-hover);
+  color: #ffffff;
 }
 
+/* Signup link */
 
 .LoginPage .SignupLink {
   display: block;
   margin-top: 20px;
   color: var(--accent);
-  font-size: 1rem;
+  font-size: 13px;
   text-align: center;
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
 }
 
 .LoginPage .SignupLink:hover,
@@ -172,18 +200,20 @@
   color: var(--accent-hover);
 }
 
+/* Error message */
 
 .LoginError {
   margin: 0 0 24px;
   padding: 12px 16px;
-  background: rgba(255, 107, 107, 0.1);
+  background: rgba(255, 107, 107, 0.08);
   border: 1px solid var(--danger);
-  border-radius: 8px;
+  border-radius: 3px;
   color: var(--danger);
-  font-size: 1rem;
+  font-size: 13px;
 }
 
 /* Animations */
+
 @keyframes loginTyping {
   from {
     width: 0;
@@ -212,6 +242,8 @@
   }
 }
 
+/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   .LoginTitle span {
     width: 21ch;
@@ -227,13 +259,20 @@
   }
 }
 
+/* Responsive */
+
 @media (max-width: 700px) {
   .LoginHeader {
-    padding: 16px 20px;
+    min-height: 80px;
+    padding: 0 20px;
+  }
+
+  .LoginHeader h1 {
+    font-size: 18px;
   }
 
   .LoginPage .LoginTitle {
-    font-size: 1.6rem;
+    font-size: 23px;
   }
 
   .LoginCard {

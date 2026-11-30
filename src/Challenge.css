@@ -1,125 +1,450 @@
+
+/* =========================================
+   SECURESCAPE CHALLENGE PAGE
+========================================= */
+
+.challengePage {
+  --bg: #101216;
+  --surface: #191d23;
+  --surface-hover: #20262d;
+  --border: #303640;
+  --text: #e5e7eb;
+  --muted: #a1aab8;
+  --accent: #19dc20;
+  --accent-hover: #3ee845;
+  --danger: #ff6b6b;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.2px;
+}
+
+.challengePage * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.challengeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 100px;
+  padding: 0 35px;
+
+  background: rgba(16, 18, 22, 0.96);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.challengeHeader h1 {
+  margin: 0;
+
+  color: var(--accent);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.challengeContent {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  padding: 40px 24px;
+
+  text-align: center;
+}
+
+.challengeContent h2 {
+  margin: 0 0 12px;
+
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.challengeSubtitle {
+  width: 100%;
+  max-width: 800px;
+
+  margin: 0 0 36px;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   GAME HUB - CHALLENGE SELECTION
+========================================= */
+
+.hubGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Individual challenge cards */
+
+.hubCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-height: 280px;
+  padding: 30px 28px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 4px;
+
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.hubCard:hover {
+  background: var(--surface-hover);
+  border-color: rgba(25, 220, 32, 0.5);
+}
+
+/* Challenge title */
+
+.hubCard h3 {
+  margin: 0;
+
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* Challenge description */
+
+.hubCard .concept {
+  flex: 1;
+
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Completed challenge */
+
+.hubCard.done {
+  border-color: var(--accent);
+}
+
+.badge-done {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+/* Header Home button */
+
+.challengeHeader .challengeButton {
+  width: auto;
+  padding: 10px 16px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  transition: all 0.2s ease;
+}
+
+.challengeHeader .challengeButton:hover,
+.challengeHeader .challengeButton:focus-visible,
+.challengeHeader .challengeButton:active {
+  background: rgba(25, 220, 32, 0.08);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Challenge Start buttons */
+
+.hubCard .challengeButton {
+  width: 100%;
+  padding: 12px 16px;
+
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  transition: all 0.2s ease;
+}
+
+.hubCard .challengeButton:hover,
+.hubCard .challengeButton:focus-visible,
+.hubCard .challengeButton:active {
+  background: rgba(25, 220, 32, 0.12);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+/* =========================================
+   INDIVIDUAL CHALLENGE
+========================================= */
+
 .challengeCard {
-  margin: 24px auto;
+  width: 100%;
   max-width: 720px;
+
+  margin: 24px auto;
+  padding: 32px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 4px;
+
   text-align: left;
 }
 
 .challengeCard h3 {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
   text-align: center;
 }
 
 .challengeCard .questionCount {
-  color: #b0bdd0;
+  color: var(--muted);
+  font-size: 13px;
   text-align: center;
   margin: 0;
 }
 
+/* Scenario */
+
 .scenario {
-  background: #141c33;
-  border-left: 4px solid #00ff88;
-  padding: 14px 16px;
-  border-radius: 6px;
-  margin: 16px 0;
+  background: var(--bg);
+  border-left: 2px solid var(--accent);
+
+  padding: 18px 20px;
+  border-radius: 3px;
+
+  margin: 20px 0;
+
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
 }
+
+/* Answer options */
 
 .options {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 16px;
+
+  margin-top: 20px;
 }
 
 .optionButton {
   width: 100%;
-  padding: 14px 16px;
+  padding: 16px 18px;
+
   text-align: left;
-  background: #141c33;
-  color: #ffffff;
-  border: 1px solid #253047;
-  border-radius: 6px;
+
+  background: var(--bg);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 3px;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+
   cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .optionButton:hover:not(:disabled) {
-  border-color: #00ff88;
+  border-color: var(--accent);
+  background: rgba(25, 220, 32, 0.04);
 }
 
 .optionButton:disabled {
   cursor: default;
 }
 
+/* Correct answer */
+
 .option.right .optionButton {
-  border-color: #00ff88;
-  background: #0f2a20;
+  border-color: var(--accent);
+  background: rgba(25, 220, 32, 0.08);
 }
+
+/* Incorrect answer */
 
 .option.wrong .optionButton {
-  border-color: #ff5c5c;
-  background: #2a1216;
+  border-color: var(--danger);
+  background: rgba(255, 107, 107, 0.08);
 }
 
+/* Feedback */
+
 .feedback {
-  margin: 8px 4px 0;
-  color: #d5deec;
+  margin: 12px 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .option.wrong .feedback strong {
-  color: #ff5c5c;
+  color: var(--danger);
 }
+
+.option.right .feedback strong {
+  color: var(--accent);
+}
+
+/* =========================================
+   NEXT BUTTON
+========================================= */
 
 .nextButton {
   display: block;
-  margin: 24px auto 0;
+  margin: 28px auto 0;
 }
+
+/* =========================================
+   RESULTS
+========================================= */
 
 .result {
   text-align: center;
+  color: var(--text);
 }
 
 .takeaways {
-  text-align: left;
-  margin: 12px auto 24px;
+  width: 100%;
   max-width: 600px;
+
+  text-align: left;
+
+  margin: 20px auto 28px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .takeaways li {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  line-height: 1.7;
 }
 
-/* Game hub */
-.hubGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-  text-align: left;
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .hubGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.hubCard {
-  background: #141c33;
-  border: 1px solid #253047;
-  border-radius: 8px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+@media (max-width: 700px) {
+  .challengeHeader {
+    min-height: 80px;
+    padding: 0 20px;
+  }
 
-.hubCard h3 {
-  margin: 0;
-}
+  .challengeHeader h1 {
+    font-size: 18px;
+  }
 
-.hubCard .concept {
-  color: #b0bdd0;
-  margin: 0;
-  flex: 1;
-}
+  .challengeContent {
+    padding: 32px 20px;
+  }
 
-.hubCard.done {
-  border-color: #00ff88;
-}
+  .challengeContent h2 {
+    font-size: 23px;
+  }
 
-.badge-done {
-  color: #00ff88;
-  font-size: 14px;
+  .challengeSubtitle {
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+
+  .hubGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .hubCard {
+    min-height: 240px;
+    padding: 26px 22px;
+  }
+
+  .hubCard h3 {
+    font-size: 17px;
+  }
+
+  .hubCard .concept {
+    font-size: 13px;
+  }
+
+  .challengeCard {
+    padding: 26px 20px;
+  }
+
+  .optionButton {
+    padding: 14px 16px;
+  }
 }

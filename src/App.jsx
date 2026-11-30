@@ -9,15 +9,17 @@ import * as THREE from 'three'
 import Email_phishing from './Email_phishing'
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate, useLocation } from 'react-router-dom'
-
-
-
-
+import SaveSlots from './Load'
+import Leaderboard from './leaderboard'
 
 export default function App() {
   const mountRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
+ 
+  const [showLoad, setShowLoad] = useState(false) //save/load
+  const [showChecklist, setShowChecklist] = useState(false) //checklist
+  const [showLeaderboard, setShowLeaderboard] = useState(false); //leaderboard
 
   useEffect(() => {
     // 1. Scene, Camera, and Renderer
@@ -108,15 +110,13 @@ export default function App() {
       style={{ width: '100vw', height: '100vh' }}
     />
 
-    
     <div className = "upperMenuBar">
       <h3>Securescape</h3>
       <div className="upperMenuBarVBox">
         <button className="menuButton" onClick={() => navigate('/profile', { state: location.state })}><div>User Profile</div></button>
-        <button className="menuButton" onClick={() => navigate('/leaderboard')}><div>LeaderBoard</div></button>
-        <button className="menuButton" onClick={() => navigate('/Load')}><div>Load/Save</div></button>
-        <button className="menuButton" onClick={() => navigate('/Checklist')}><div>Challenges Completed List</div></button>
-        <button className="menuButton" onClick={() => navigate('/email_phishing')}><div>Email Phishing</div></button>
+        <button className="menuButton" onClick={() => setShowLeaderboard(true)}>Leaderboard </button>
+        <button className="menuButton" onClick={() => setShowLoad(true)}>Load/Save</button>
+        <button className="menuButton" onClick={() => setShowChecklist(true)}><div>Challenges Completed List</div></button>
       </div>
     </div>
 
@@ -130,12 +130,12 @@ export default function App() {
         </button>
       </div>
 
+    {showChecklist && (<CheckList onClose={() => setShowChecklist(false)} />)}
+
+    {showLoad && (<SaveSlots onClose={() => setShowLoad(false)} />)}
+
+    {showLeaderboard && (<Leaderboard onClose={() => setShowLeaderboard(false)}/>)}
     </div>
+)}
 
 
-  
-)
-
-
-
-}

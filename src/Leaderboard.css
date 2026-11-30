@@ -1,85 +1,130 @@
-.leaderboard {
-  --bg: #0b1020;
-  --surface: #14141e;
-  --border: #444;
-  --text: #ffffff;
-  --muted: #9aa6bf;
+
+.leaderboardOverlay {
+  --bg: #101216;
+  --surface: #191d23;
+  --border: #303640;
+  --text: #e5e7eb;
+  --muted: #a1aab8;
   --accent: #19dc20;
 
   position: fixed;
   inset: 0;
   z-index: 1000;
+
   display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  animation: leaderboardFadeIn 0.2s ease;
 }
 
-.leaderboard * {
+.leaderboardOverlay * {
   box-sizing: border-box;
 }
 
+/* Floating HUD */
+.leaderboardHUD {
+  width: min(760px, 100%);
+  max-height: min(750px, calc(100vh - 48px));
 
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 5px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+
+  animation: leaderboardSlideIn 0.25s ease;
+}
+
+/* Header */
 .leaderboardHeader {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 20px 40px;
+  align-items: center;
+  padding: 20px 26px;
+
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
-.leaderboardHeader h1 {
+.leaderboardHeader h2 {
   margin: 0;
   color: var(--accent);
-  font-size: 26px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
-
-.leaderboard .backLink {
-  padding: 12px 18px;
-  background: var(--accent);
-  border-radius: 4px;
-  color: var(--bg);
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.3s ease;
+.leaderboardStatus {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
-.leaderboard .backLink:hover,
-.leaderboard .backLink:focus-visible {
-  background: #3ee845;
-  color: var(--bg);
+/* Close button */
+.leaderboardClose {
+  padding: 0 5px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-/* Content (centered) */
+.leaderboardClose:hover {
+  color: var(--accent);
+}
+
+/* Content */
 .leaderboardContent {
-  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.leaderboardIntro {
   width: 100%;
-  padding: 56px 24px;
-  text-align: center;
+  margin-bottom: 22px;
 }
 
-.leaderboard .leaderboardTitle {
-  margin: 0 0 32px;
-  font-size: 2.25rem;
-  text-align: center;
+.leaderboardIntro h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
-/* Card */
+.leaderboardIntro p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Leaderboard card */
 .leaderboardCard {
   width: 100%;
-  max-width: 640px;
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: 10px;
+  border-radius: 4px;
   text-align: left;
 }
 
@@ -88,11 +133,16 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 18px 32px;
+  padding: 15px 24px;
+
+  background: rgba(255, 255, 255, 0.02);
   border-bottom: 1px solid var(--border);
+
   color: var(--muted);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .leaderboardColumns .colRank {
@@ -104,15 +154,15 @@
   flex: 1;
 }
 
-/* Rows */
+/* Player rows */
 .scoreItem {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 20px 32px;
+  padding: 17px 24px;
   border-bottom: 1px solid var(--border);
-  font-size: 1.15rem;
-  transition: background-color 0.3s ease;
+  font-size: 14px;
+  transition: background 0.2s ease;
 }
 
 .scoreItem:last-child {
@@ -120,7 +170,7 @@
 }
 
 .scoreItem:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(25, 220, 32, 0.045);
 }
 
 .scoreRank {
@@ -130,7 +180,6 @@
   text-align: right;
 }
 
-/* Top three */
 .scoreItem:nth-child(-n + 3) .scoreRank {
   color: var(--accent);
 }
@@ -139,13 +188,14 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
+  color: var(--text);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .userScore {
   color: var(--accent);
-  font-size: 1.25rem;
+  font-size: 15px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -153,25 +203,47 @@
 /* Empty and error states */
 .leaderboardEmpty {
   margin: 0;
-  padding: 48px 32px;
+  padding: 40px 24px;
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 14px;
   text-align: center;
 }
 
-@media (max-width: 700px) {
-  .leaderboardHeader {
-    padding: 16px 20px;
+/* Animations */
+@keyframes leaderboardFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes leaderboardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .leaderboardOverlay {
+    padding: 12px;
   }
 
-  .leaderboard .leaderboardTitle {
-    font-size: 1.6rem;
+  .leaderboardContent {
+    padding: 20px 14px;
+  }
+
+  .leaderboardHeader {
+    padding: 16px 18px;
   }
 
   .leaderboardColumns,
   .scoreItem {
-    gap: 14px;
-    padding-left: 20px;
-    padding-right: 20px;
+    gap: 12px;
+    padding-left: 15px;
+    padding-right: 15px;
   }
 }

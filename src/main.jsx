@@ -13,7 +13,7 @@ import Signup from './Signup.jsx'
 import Load from './Load.jsx';
 import Game from './Game.jsx'
 import Challenge from './Challenge.jsx'
-
+import './theme.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -1,0 +1,32 @@
+
+:root {
+  /* Backgrounds */
+  --bg: #101216;
+  --surface: #191d23;
+  --surface-hover: #222831;
+
+  /* Borders */
+  --border: #303640;
+
+  /* Text */
+  --text: #e5e7eb;
+  --muted: #b4becb;
+
+  /* Accent */
+  --accent: #36b86a;
+  --accent-hover: #45ca79;
+
+  /* Feedback */
+  --danger: #e66b6b;
+
+  /* Corners */
+  --radius: 4px;
+  --radius-card: 6px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
