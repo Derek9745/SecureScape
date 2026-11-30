@@ -1,0 +1,159 @@
+.leaderboard {
+  --bg: #0b1020;
+  --surface: #14141e;
+  --border: #444;
+  --text: #ffffff;
+  --muted: #9aa6bf;
+  --accent: #19dc20;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.leaderboard * {
+  box-sizing: border-box;
+}
+
+
+.leaderboardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.leaderboardHeader h1 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 26px;
+}
+
+
+.leaderboardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.leaderboard .leaderboardTitle {
+  margin: 0 0 32px;
+  font-size: 2.25rem;
+  text-align: center;
+}
+
+
+.leaderboardCard {
+  width: 100%;
+  max-width: 640px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  text-align: left;
+}
+
+
+.leaderboardColumns {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.leaderboardColumns .colRank {
+  flex: 0 0 2.5ch;
+  text-align: right;
+}
+
+.leaderboardColumns .colPlayer {
+  flex: 1;
+}
+
+
+.scoreItem {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.15rem;
+  transition: background-color 0.3s ease;
+}
+
+.scoreItem:last-child {
+  border-bottom: none;
+}
+
+.scoreItem:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.scoreRank {
+  flex: 0 0 2.5ch;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: right;
+}
+
+
+.scoreItem:nth-child(-n + 3) .scoreRank {
+  color: var(--accent);
+}
+
+.userEmail {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userScore {
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.leaderboardEmpty {
+  margin: 0;
+  padding: 48px 32px;
+  color: var(--muted);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .leaderboardHeader {
+    padding: 16px 20px;
+  }
+
+  .leaderboard .leaderboardTitle {
+    font-size: 1.6rem;
+  }
+
+  .leaderboardColumns,
+  .scoreItem {
+    gap: 14px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

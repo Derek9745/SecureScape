@@ -1,11 +1,21 @@
 .LoginPage {
+  --bg: #0b1020;
+  --surface: #14141e;
+  --border: #444;
+  --text: #ffffff;
+  --muted: #9aa6bf;
+  --accent: #19dc20;
+  --accent-hover: #3ee845;
+  --danger: #ff6b6b;
+
   position: fixed;
   inset: 0;
   z-index: 1000;
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
-  background: #0b1020;
-  color: #ffffff;
+  background: var(--bg);
+  color: var(--text);
   font-family: Arial, sans-serif;
 }
 
@@ -13,39 +23,220 @@
   box-sizing: border-box;
 }
 
+
 .LoginHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 20px 40px;
-  border-bottom: 1px solid #253047;
+  border-bottom: 1px solid var(--border);
 }
 
 .LoginHeader h1 {
   margin: 0;
-  color: #00ff88;
+  color: var(--accent);
   font-size: 26px;
 }
 
-.LoginButton {
-  padding: 12px 18px;
-  background: #00ff88;
-  color: #0b1020;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
 
 .LoginContent {
-  max-width: 900px;
-  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   padding: 40px 24px;
   text-align: center;
 }
 
-.Logincontent h2 {
-  margin: 0 0 10px;
-  color: #ffffff;
-  font-size: 32px;
+.LoginSubtitle,
+.LoginCard {
+  width: 100%;
+  max-width: 640px;
 }
 
+
+.LoginPage .LoginTitle {
+  width: 21ch; 
+  max-width: 100%;
+  margin: 0 auto 12px;
+  font-size: 2.25rem;
+  text-align: left;
+}
+
+.LoginTitle span {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: top;
+  border-right: 1px solid;
+
+  animation:
+    loginTyping 1.5s steps(21, end) forwards,
+    loginBlink 1s step-end infinite;
+}
+
+.LoginSubtitle {
+  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+
+.LoginSubtitle,
+.LoginCard {
+  opacity: 0;
+  visibility: hidden;
+  animation: loginShow 0.5s ease 1.5s forwards;
+}
+
+
+.LoginCard {
+  padding: 56px 64px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.LoginCard .form-label {
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.username_box,
+.password_box {
+  margin-bottom: 28px;
+}
+
+
+.LoginCard .form-control {
+  padding: 16px 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.LoginCard .form-control::placeholder {
+  color: #5f6b85;
+}
+
+.LoginCard .form-control:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(25, 220, 32, 0.25);
+  color: var(--text);
+}
+
+
+.LoginPage .SubmitLoginButton {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: var(--bg);
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.LoginPage .SubmitLoginButton:hover,
+.LoginPage .SubmitLoginButton:focus-visible,
+.LoginPage .SubmitLoginButton:active {
+  background: var(--accent-hover);
+  color: var(--bg);
+}
+
+
+.LoginPage .SignupLink {
+  display: block;
+  margin-top: 20px;
+  color: var(--accent);
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.3s ease;
+}
+
+.LoginPage .SignupLink:hover,
+.LoginPage .SignupLink:focus-visible {
+  color: var(--accent-hover);
+}
+
+
+.LoginError {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 1rem;
+}
+
+/* Animations */
+@keyframes loginTyping {
+  from {
+    width: 0;
+  }
+  to {
+    width: 21ch;
+  }
+}
+
+@keyframes loginBlink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes loginShow {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .LoginTitle span {
+    width: 21ch;
+    border-right: none;
+    animation: none;
+  }
+
+  .LoginSubtitle,
+  .LoginCard {
+    opacity: 1;
+    visibility: visible;
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .LoginHeader {
+    padding: 16px 20px;
+  }
+
+  .LoginPage .LoginTitle {
+    font-size: 1.6rem;
+  }
+
+  .LoginCard {
+    padding: 32px 24px;
+  }
+}
