@@ -282,3 +282,9 @@
     flex: 1;
   }
 }
+
+.saveMessage {
+    color: #70e6a0;
+    font-size: 14px;
+    margin-bottom: 16px;
+}

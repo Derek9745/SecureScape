@@ -1,25 +1,27 @@
 
 import './App.css'
-import Login from './Login'
-import Signup from './Signup'
-import UserProfile from './UserProfile'
 import CheckList from './CheckList'
 import { useEffect, useRef,useState} from 'react'
 import * as THREE from 'three'
-import Email_phishing from './Email_phishing'
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate, useLocation } from 'react-router-dom'
 import SaveSlots from './Load'
 import Leaderboard from './leaderboard'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 export default function App() {
   const mountRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
  
+  const [textFinished, setTextFinished] = useState(false);
   const [showLoad, setShowLoad] = useState(false) //save/load
   const [showChecklist, setShowChecklist] = useState(false) //checklist
   const [showLeaderboard, setShowLeaderboard] = useState(false); //leaderboard
+
+  
+
 
   useEffect(() => {
     // 1. Scene, Camera, and Renderer
@@ -61,23 +63,54 @@ export default function App() {
   frontLight.position.set(-3, 3, 5);
   scene.add(frontLight);
 
-    // 2. Create a Cube
-    const geometry = new THREE.BoxGeometry()
-    const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 })
-    const cube = new THREE.Mesh(geometry, material)
-    scene.add(cube)
+   
+    // Load Blender model
+    const loader = new GLTFLoader();
 
-    camera.position.z = 5
+    loader.load(
+      '/models/office.glb',
+      (gltf) => {
+        const office = gltf.scene;
 
-    // 3. Animation Loop
-    let animationFrameId
-    const animate = () => {
-      animationFrameId = requestAnimationFrame(animate)
-      cube.rotation.x += 0.01
-      cube.rotation.y += 0.01
-      renderer.render(scene, camera)
+        // Add model to scene
+        scene.add(office);
+
+        // Position model
+        office.position.set(0, 0, 0);
+        office.scale.set(1, 1, 1);
+        office.rotation.y = -Math.PI / 2;
+
+        // Optional: center model based on its bounding box
+        const box = new THREE.Box3().setFromObject(office);
+        const center = box.getCenter(new THREE.Vector3());
+
+        office.position.sub(center);
+      },
+      (xhr) => {
+        console.log((xhr.loaded / xhr.total * 100) + '% loaded');
+      },
+      (error) => {
+        console.error('Error loading office model:', error);
+      }
+    );
+
+    camera.position.set(0, 2, 8);
+    camera.lookAt(0, 0, 0);
+
+    // Render loop
+    let animationFrameId;
+
+    function animate() {
+      animationFrameId = requestAnimationFrame(animate);
+      renderer.render(scene, camera);
     }
-    animate()
+
+    animate();
+
+
+   
+
+  
 
     // 4. Handle Window Resize
     const handleResize = () => {
@@ -90,13 +123,11 @@ export default function App() {
     // 5. Cleanup on Unmount
     return () => {
       window.removeEventListener('resize', handleResize)
-      cancelAnimationFrame(animationFrameId)
       // Safely clean up DOM elements
       if (mountRef.current && renderer.domElement.parentNode === mountRef.current) {
         mountRef.current.removeChild(renderer.domElement)
       }
-      geometry.dispose()
-      material.dispose()
+     
       renderer.dispose()
     }
   }, []) 
@@ -122,8 +153,11 @@ export default function App() {
 
         <div className="hud">
         <div className="typewriter">
-          <p>Welcome to SecureScape......</p>
-        </div>
+        <p onAnimationEnd={() => setTextFinished(true)}>
+            Welcome to SecureScape......
+        </p>
+    </div>
+        
 
         <button className="startButton" onClick={()=> navigate('/Game')}>
           Begin Escape

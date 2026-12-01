@@ -158,6 +158,8 @@
     blink 1s step-end infinite;
 }
 
+
+
 @keyframes typing {
   from {
     width: 0;
