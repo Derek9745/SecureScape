@@ -9,7 +9,7 @@ import email2 from './assets/p_email_Ex2.jpg'
 import email3 from './assets/p_email_Ex3.jpg'
 import email4 from './assets/emailex4.jpg'
 import { OffcanvasBody } from 'react-bootstrap'
-import { markCompleted } from './challenges'
+import { useGame } from './GameContext'
 
 export default function Email_phishing() {
     const navigate = useNavigate()
@@ -20,6 +20,7 @@ export default function Email_phishing() {
     const [gotClicked2, setClicked2] = useState(false)
     const [gotClicked3, setClicked3] = useState(false)
     const [gotClicked4, setClicked4] = useState(false)
+    const { setGameState } = useGame()
 
 
     const handleClick1 = () => setClicked1(true)
@@ -27,8 +28,27 @@ export default function Email_phishing() {
     const handleClick3 = () => setClicked3(true)
     const handleClick4 = () => {
         setClicked4(true)
-        markCompleted('email_phishing')
-    }
+
+        setGameState((prev) => {
+            const completed = prev.progress.completedChallenges;
+
+            if (completed.includes('email_phishing')) {
+                return prev;
+            }
+
+            return {
+                ...prev,
+                progress: {
+                    ...prev.progress,
+                    completedChallenges: [
+                    ...completed,
+                    'email_phishing'
+                    ]
+                }
+            };
+        });
+    };
+    
 
 
 
@@ -100,21 +120,21 @@ export default function Email_phishing() {
                     Which Email was Legitimate?
                     <section>
                     <Button className='quizchoice' size="lg" 
-                    disabled={gotClicked1}
+                    disabled={gotClicked1 || gotClicked4}
                     onClick={handleClick1}>
                         {gotClicked1 ? 'Phishing. Legitimate companies will not ask you to confirm account details through a link in an email. Go to the site directly instead.' : 'Email 1'}
                     </Button>
                     </section>
                     <section>
                     <Button className='quizchoice' size="lg" 
-                    disabled={gotClicked2}
+                    disabled={gotClicked2 || gotClicked4}
                     onClick={handleClick2}>
                         {gotClicked2 ? 'Phishing. Threats like "your account will be closed" push you to act before you think. Urgency is a classic pressure tactic.' : 'Email 2'}
                     </Button>
                     </section>
                     <section>
                     <Button className='quizchoice' size="lg" 
-                    disabled={gotClicked3}
+                    disabled={gotClicked3 || gotClicked4}
                     onClick={handleClick3}>
                         {gotClicked3 ? 'Phishing. The IRS first contacts people by postal mail and does not demand payment or personal details by email. Impersonating an authority is a common trick.' : 'Email 3'}
                     </Button>
