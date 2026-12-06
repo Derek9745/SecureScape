@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate, useLocation } from 'react-router-dom'
 import SaveSlots from './Load'
-import Leaderboard from './leaderboard'
+import Leaderboard from './Leaderboard'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
@@ -68,7 +68,7 @@ export default function App() {
     const loader = new GLTFLoader();
 
     loader.load(
-      '/models/office.glb',
+      '/models/Office_Model.glb',
       (gltf) => {
         const office = gltf.scene;
 

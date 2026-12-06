@@ -6,6 +6,7 @@ import './Challenge.css'
 import { challenges } from './challenges'
 import { useGame } from './GameContext'
 import RoomScene from './RoomScene'
+import Workstation from './components/Workstation'
 
 const ROOMS = {
     office: {
@@ -120,13 +121,14 @@ const ROOMS = {
 export default function Game() {
     const navigate = useNavigate()
     const { gameState, setGameState } = useGame()
+    const [desktop, setDesktop] = useState(null)
     const [message, setMessage] = useState('')
     const [showList, setShowList] = useState(false)
 
     const completed = gameState.progress.completedChallenges
     const roomKey = gameState.progress.currentRoom ?? 'office'
     const room = ROOMS[roomKey] ?? ROOMS.office
-    const escaped = completed.length === challenges.length
+    const escaped = challenges.every(c => completed.includes(c.id))
 
     function setRoom(to) {
         setGameState((prev) => ({
@@ -141,7 +143,7 @@ export default function Game() {
 
         if (spot.type === 'challenge') {
             const c = challenges.find((ch) => ch.id === spot.id)
-            if (c) navigate(c.route)
+            if (c) { setShowList(false); setDesktop(c.id) }
             return
         }
 
@@ -189,7 +191,7 @@ export default function Game() {
                 {showList && (
                     <main className="challengeContent" style={{ pointerEvents: 'auto' }}>
                         <div className="hubGrid">
-                            {challenges.map((c) => {
+                            {challenges.filter(c => Object.values(room.hotspots).some(spot => spot.id === c.id)).map((c) => {
                                 const done = completed.includes(c.id)
                                 return (
                                     <div key={c.id} className={`hubCard ${done ? 'done' : ''}`}>
@@ -198,7 +200,7 @@ export default function Game() {
                                         {done && <span className="badge-done">Completed</span>}
                                         <Button
                                             className="challengeButton"
-                                            onClick={() => navigate(c.route)}
+                                            onClick={() => { setShowList(false); setDesktop(c.id) }}
                                         >
                                             {done ? 'Play again' : 'Start'}
                                         </Button>
@@ -209,6 +211,7 @@ export default function Game() {
                     </main>
                 )}
             </div>
+            {desktop && <Workstation key={desktop} id={desktop} onClose={() => setDesktop(null)} />}
         </div>
     )
 }

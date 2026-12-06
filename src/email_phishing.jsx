@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Carousel from 'react-bootstrap/Carousel'
 import Offcanvas from 'react-bootstrap/Offcanvas'
 import Button from 'react-bootstrap/Button'
@@ -9,10 +9,12 @@ import email2 from './assets/p_email_Ex2.jpg'
 import email3 from './assets/p_email_Ex3.jpg'
 import email4 from './assets/emailex4.jpg'
 import { OffcanvasBody } from 'react-bootstrap'
-import { markCompleted } from './challenges'
+import { useGame } from './GameContext'
+import { completeChallenge } from './progress'
 
 export default function Email_phishing() {
     const navigate = useNavigate()
+    const { setGameState } = useGame()
     const [show, setShow] = useState(false)
     const handleClose = () => setShow(false)
     const handleShow = () => setShow(true)
@@ -27,7 +29,7 @@ export default function Email_phishing() {
     const handleClick3 = () => setClicked3(true)
     const handleClick4 = () => {
         setClicked4(true)
-        markCompleted('email_phishing')
+        setGameState(prev => completeChallenge(prev, 'email_phishing', 100))
     }
 
 
@@ -39,7 +41,7 @@ export default function Email_phishing() {
 
         <Button
           className="challengeButton"
-          onClick={() => navigate('/App')}
+          onClick={() => navigate('/Game')}
         >
           Return to Game
         </Button>
