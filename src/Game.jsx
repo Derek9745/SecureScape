@@ -6,7 +6,7 @@ import './Challenge.css'
 import { challenges } from './challenges'
 import { useGame } from './GameContext'
 import RoomScene from './RoomScene'
-import Workstation from './components/Workstation'
+import Workstation from './Workstation'
 import CheckList from './CheckList'
 import SaveSlots from './Load'
 import Leaderboard from './Leaderboard'
@@ -124,10 +124,9 @@ const ROOMS = {
 
 export default function Game() {
     const navigate = useNavigate()
-    const { gameState, setGameState } = useGame()
+    const { gameState, setGameState } = useGame(null)
     const [desktop, setDesktop] = useState(null)
     const [message, setMessage] = useState('')
-    const [showList, setShowList] = useState(false)
     const [showLoad, setShowLoad] = useState(false)
     const [showChecklist, setShowChecklist] = useState(false)
     const [showLeaderboard, setShowLeaderboard] = useState(false)
@@ -145,24 +144,28 @@ export default function Game() {
     }
 
     function handleInteract(name) {
-        const spot = room.hotspots[name]
-        if (!spot) return
+    const hotspot = room.hotspots[name]
 
-        if (spot.type === 'challenge') {
-            const c = challenges.find((ch) => ch.id === spot.id)
-            if (c) { setShowList(false); setDesktop(c.id) }
-            return
-        }
+    if (!hotspot) return
 
-        if (spot.requires && !completed.includes(spot.requires)) {
-            const needed = challenges.find((ch) => ch.id === spot.requires)
-            setMessage(`Locked. Complete "${needed?.title ?? spot.requires}" first.`)
-            return
-        }
+    // Open the workstation
+    if (hotspot.type === 'challenge') {
+        setDesktop(hotspot.id)
         setMessage('')
-        setRoom(spot.to)
+        return
     }
 
+    // Handle room transitions
+    if (hotspot.type === 'room') {
+        if (!completed.includes(hotspot.requires)) {
+            setMessage('Complete the required challenge to unlock this door.')
+            return
+        }
+
+        setMessage('')
+        setRoom(hotspot.to)
+    }
+}
    
 return (
     <div className="challengePage">
@@ -201,10 +204,6 @@ return (
                         Challenges Completed
                     </Button>
 
-                    <Button className="challengeButton" onClick={() => setShowList(!showList)}>
-                        {showList ? 'Hide list' : 'Challenge List'}
-                    </Button>
-
                     <Button className="challengeButton" onClick={() => navigate('/App')}>
                         Home
                     </Button>
@@ -217,36 +216,7 @@ return (
                     : `${completed.length} of ${challenges.length} complete. ${message}`}
             </p>
 
-            {showList && (
-                <main className="challengeContent">
-                    <div className="hubGrid">
-                        {challenges
-                            .filter(c => Object.values(room.hotspots).some(spot => spot.id === c.id))
-                            .map((c) => {
-                                const done = completed.includes(c.id);
-
-                                return (
-                                    <div key={c.id} className={`hubCard ${done ? 'done' : ''}`}>
-                                        <h3>{c.title}</h3>
-                                        <p className="concept">{c.concept}</p>
-
-                                        {done && <span className="badge-done">Completed</span>}
-
-                                        <Button
-                                            className="challengeButton"
-                                            onClick={() => {
-                                                setShowList(false);
-                                                setDesktop(c.id);
-                                            }}
-                                        >
-                                            {done ? 'Play again' : 'Start'}
-                                        </Button>
-                                    </div>
-                                );
-                            })}
-                    </div>
-                </main>
-            )}
+            
         </div>
 
       

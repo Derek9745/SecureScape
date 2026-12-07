@@ -4,6 +4,26 @@ import { completeChallenge } from './progress';
 
 
 const GameContext = createContext();
+const initialGameState = {
+    saveName: 'New Save',
+    savedate: null,
+    player: {
+        username: 'DefaultUser',
+        level: 1,
+        totalScore: 0
+    },
+    progress: {
+        completedChallenges: [],
+        currentChallenge: null,
+        currentRoom: 'office',
+        challengeScores: {
+            email_phishing: 0,
+            weak_passwords: 0,
+            social_engineering: 0
+        }
+    }
+}
+
 
 export function GameProvider({ children }) {
 
@@ -64,13 +84,16 @@ export function GameProvider({ children }) {
     localStorage.setItem("saveSlots", JSON.stringify(updatedSlots));
     setSaveSlots(updatedSlots);
 }
-    function loadGame(slot) {
-        const saveData = saveSlots[slot];
+    const loadGame = (slotName) => {
+    const saveData = saveSlots[slotName]
 
-        if (saveData) {
-            setGameState(saveData);
-        }
+    if (saveData) {
+        setGameState(saveData)
+    } else {
+        // Empty slot: start a new game
+        setGameState(initialGameState)
     }
+}
 
     function deleteSave(slot) {
         const updatedSlots = {
