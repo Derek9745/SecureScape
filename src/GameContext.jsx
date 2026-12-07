@@ -4,6 +4,26 @@ import { supabase } from './supabase.js';
 import { completeChallenge } from './progress';
 
 const GameContext = createContext();
+const initialGameState = {
+    saveName: 'New Save',
+    savedate: null,
+    player: {
+        username: 'DefaultUser',
+        level: 1,
+        totalScore: 0
+    },
+    progress: {
+        completedChallenges: [],
+        currentChallenge: null,
+        currentRoom: 'office',
+        challengeScores: {
+            email_phishing: 0,
+            weak_passwords: 0,
+            social_engineering: 0
+        }
+    }
+}
+
 
 export function GameProvider({ children }) {
 
@@ -207,6 +227,7 @@ function deleteSave(slot) {
         alert('Please log in first.');
         return;
     }
+}
 
     const storageKey = `securescape.saveSlots.${userId}`;
 

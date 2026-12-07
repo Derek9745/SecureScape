@@ -9,6 +9,8 @@ import SaveSlots from './Load'
 import Leaderboard from './Leaderboard'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import Challenge from './Challenge'
+
 
 export default function App() {
     const mountRef = useRef(null)
