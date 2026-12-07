@@ -8,31 +8,46 @@ import { supabase } from './supabase'
 export default function Login() {
   const navigate = useNavigate()
 
-  const [username, setUsername] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [statmess, setStatmess] = useState('')
 
-  const handleLogin = async (e) => {
-    e.preventDefault()
-    setStatmess('')
+ 
+const handleLogin = async (e) => {
+  e.preventDefault()
+  setStatmess('')
 
-    const { data, error } = await supabase
-      .from('profile')
-      .select('*')
-      .eq('username', username)
-      .eq('password', password)
-      .maybeSingle()
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email.trim(),
+    password
+  })
 
-    if (error) {
-      console.error('Login error:', error)
-      setStatmess('Something went wrong. Please try again.')
-    } else if (!data) {
-      setStatmess('Incorrect username or password.')
+  if (error) {
+    console.error('Login error:', error)
+
+    if (error.message === 'Email not confirmed') {
+      setStatmess('Please verify your email before logging in.')
     } else {
-      navigate('/App', { state: { user: data } })
+      setStatmess('Invalid email or password.')
     }
+    return
   }
 
+  if (!data.session || !data.user) {
+    setStatmess('Unable to start your session. Please try again.')
+    return
+  }
+
+  const user = {
+    id: data.user.id,
+    email: data.user.email,
+    username:
+      data.user.user_metadata?.username ||
+      data.user.email?.split('@')[0]
+  }
+
+  navigate('/App', { state: { user } })
+}
   return (
     <div className="LoginPage">
       <header className="LoginHeader">
@@ -43,7 +58,7 @@ export default function Login() {
         <h2 className="LoginTitle">
           <span>Log in to Securescape</span>
         </h2>
-        <p className="LoginSubtitle">Enter your username and password.</p>
+       <p className="LoginSubtitle">Enter your email and password.</p>
 
         <section className="LoginCard">
           <Form onSubmit={handleLogin}>
@@ -53,17 +68,17 @@ export default function Login() {
               </p>
             )}
 
-            <Form.Group className="username_box" controlId="login-username">
-              <Form.Label>Username</Form.Label>
+            <Form.Group className="username_box" controlId="login-email">
+              <Form.Label>Email</Form.Label>
               <Form.Control
-                type="text"
-                placeholder="Enter username"
-                autoComplete="username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                type="email"
+                placeholder="Enter email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
               />
             </Form.Group>
-
             <Form.Group className="password_box" controlId="login-password">
               <Form.Label>Password</Form.Label>
               <Form.Control
@@ -72,6 +87,7 @@ export default function Login() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                required
               />
             </Form.Group>
 

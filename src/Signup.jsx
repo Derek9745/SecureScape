@@ -12,31 +12,39 @@ export default function Signup() {
   const [statmess, setStatmess] = useState('')
   const [isError, setIsError] = useState(false)
 
-  const handleSave = async (e) => {
-    e.preventDefault()
-    setStatmess('')
 
-    const { data, error } = await supabase
-      .from('profile')
-      .insert([{ username, email, password }])
-      .select()
+const handleSave = async (e) => {
+  e.preventDefault()
+  setStatmess('')
+  setIsError(false)
 
-    console.log('Supabase data:', data)
-    console.log('Supabase error:', error)
-
-    if (error) {
-      console.error('Error saving user:', error)
-      setIsError(true)
-      setStatmess(`Error saving: ${error.message}`)
-    } else {
-      setIsError(false)
-      setStatmess('Account created. You can log in now.')
-
-      setUsername('')
-      setEmail('')
-      setPassword('')
+  const { error } = await supabase.auth.signUp({
+    email: email.trim(),
+    password,
+    options: {
+      data: {
+        username: username.trim(),
+        display_name: username.trim()
+      },
+      emailRedirectTo: `${window.location.origin}/Login`
     }
+  })
+
+  if (error) {
+    console.error('Signup error:', error)
+    setIsError(true)
+    setStatmess(`Sign up failed: ${error.message}`)
+  } else {
+    setIsError(false)
+    setStatmess(
+      'Check your email for a confirmation link before logging in.'
+    )
+
+    setUsername('')
+    setEmail('')
+    setPassword('')
   }
+}
 
   return (
     <div className="SignupPage">
