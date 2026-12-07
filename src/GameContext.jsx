@@ -27,26 +27,7 @@ const initialGameState = {
 
 export function GameProvider({ children }) {
 
-    const [gameState, setGameState] = useState({
-        saveName: "New Save",
-        savedate: null,
-
-        player: {
-            username: "DefaultUser",
-            level: 1,
-            totalScore: 0
-        },
-
-        progress: {
-            completedChallenges: [],
-            currentChallenge: null,
-            challengeScores: {
-                email_phishing: 0,
-                weak_passwords: 0,
-                social_engineering: 0
-            }
-        }
-    });
+const [gameState, setGameState] = useState(initialGameState);
 
     
 const [saveSlots, setSaveSlots] = useState({
@@ -194,11 +175,33 @@ function saveGame(slot) {
 }
 
     
+
 function loadGame(slot) {
     const saveData = saveSlots[slot];
-    if (!saveData) return false;
+    const currentUser = gameState.player;
 
-    const currentUserId = gameState.player?.userId;
+    // Empty slot: start a new game in the first room
+    if (!saveData) {
+        setGameState({
+            ...initialGameState,
+            player: {
+                ...initialGameState.player,
+                userId: currentUser?.userId,
+                username: currentUser?.username || 'Player'
+            },
+            progress: {
+                ...initialGameState.progress,
+                challengeScores: {
+                    ...initialGameState.progress.challengeScores
+                },
+                completedChallenges: []
+            }
+        });
+
+        return true;
+    }
+
+    const currentUserId = currentUser?.userId;
 
     // Prevent loading another account's saved progress
     if (!currentUserId || saveData.player?.userId !== currentUserId) {
@@ -218,8 +221,8 @@ function loadGame(slot) {
     return true;
 }
 
-
-    
+  
+  
 function deleteSave(slot) {
     const userId = gameState.player?.userId;
 
@@ -227,7 +230,6 @@ function deleteSave(slot) {
         alert('Please log in first.');
         return;
     }
-}
 
     const storageKey = `securescape.saveSlots.${userId}`;
 
@@ -250,6 +252,7 @@ function deleteSave(slot) {
         alert('Unable to delete saved game.');
     }
 }
+
 
 
     return (

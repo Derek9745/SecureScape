@@ -119,7 +119,8 @@ export default function Workstation({ id, onClose }) {
     const done = gameState.progress.completedChallenges.includes(id)
 
     // The email challenge opens straight into its window, as before.
-    const [app, setApp] = useState(isEmail ? 'puzzle' : null)
+    // Applications start closed. The user must click an icon to open one.
+    const [app, setApp] = useState(null)
     const [start, setStart] = useState(false)
     const [clock, setClock] = useState(new Date())
 
