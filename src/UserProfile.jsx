@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase.js'
+import { useGame } from './GameContext'
 import './UserProfile.css'
 
 
 export default function UserProfile() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+
+  const {gameState} = useGame()
 
   useEffect(() => {
     let active = true
@@ -39,6 +42,11 @@ export default function UserProfile() {
 
   const email = user?.email ?? ''
   const initials = username.slice(0, 2).toUpperCase()
+
+  const score = gameState.player?.totalScore ?? 0
+  const completedChallenges = gameState.progress?.completedChallenges ?? []
+
+  const challengesCompleted = completedChallenges.length
 
   if (loading) {
     return <p>Loading your profile...</p>
@@ -76,17 +84,12 @@ export default function UserProfile() {
 
         <section className="statsGrid">
           <div className="statCard">
-            <h3>0</h3>
-            <p>Level</p>
-          </div>
-
-          <div className="statCard">
-            <h3>0</h3>
+            <h3>{score}</h3>
             <p>Achievement points</p>
           </div>
 
           <div className="statCard">
-            <h3>0</h3>
+            <h3>{challengesCompleted}</h3>
             <p>Challenges completed</p>
           </div>
         </section>
