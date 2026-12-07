@@ -4,12 +4,12 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import './index.css';
-import './theme.css';
+import './Theme.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 import App from './App.jsx';
 import UserProfile from './UserProfile.jsx';
-import Email_phishing from './Email_phishing';
+import Email_phishing from './email_phishing';
 import Login from './Login.jsx';
 import Signup from './Signup.jsx';
 import Game from './Game.jsx';

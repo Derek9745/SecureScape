@@ -1,6 +1,7 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
+import { completeChallenge } from './progress';
 
 const GameContext = createContext();
 
@@ -124,23 +125,27 @@ try {
       updatePlayer(session?.user);
     });
 
-  return () => {
-    active = false;
-    subscription.unsubscribe();
-  };
+
+    return () => {
+        active = false;
+        subscription.unsubscribe();
+    };
 }, []);
 
-    
+// Preserve the team's centralized challenge completion function
+function finishChallenge(id, score) {
+    setGameState((prev) => completeChallenge(prev, id, score));
+}
+
+// Preserve account-specific saved games
 function saveGame(slot) {
     const userId = gameState.player?.userId;
 
-    // Only allow saving for an authenticated player
     if (!userId) {
         alert('Please log in before saving your game.');
         return;
     }
 
-    // Each account has its own saved-game storage
     const storageKey = `securescape.saveSlots.${userId}`;
 
     const saveData = {
@@ -230,11 +235,11 @@ function deleteSave(slot) {
         <GameContext.Provider value={{
             gameState,
             setGameState,
+            finishChallenge,
             saveSlots,
             saveGame,
             loadGame,
-            deleteSave
-        }}>
+            deleteSave}}>
             {children}
         </GameContext.Provider>
     );

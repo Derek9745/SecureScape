@@ -1,0 +1,5 @@
+# Workstation integration
+Base: supplied 3d-rooms archive. Local branch: jonathon-interactive-puzzle.
+Copy your existing .env into this directory (not included). Run npm ci and npm run dev. Use the normal login and Begin Escape flow.
+Office: click laptop, classify all four messages, return to room and click door. Vault: click monitor, complete password questions, return and click door. Server: click laptop and complete social engineering questions. Final result appears in room. Existing legacy quiz routes remain available. Completed desktop challenges are read-only; unfinished desktop attempts reset when closed. Save/load preserves completed challenges and room using existing GameContext; partial answers are not saved. Existing backend authentication and leaderboard are unchanged.
+Checks: local import paths, GLB hotspot names, progress scoring assertions. Browser/build not verified: dependencies absent. Test all rooms, save/load, and authentication locally before merging. The patch is against the supplied 3d-rooms snapshot, not main.
