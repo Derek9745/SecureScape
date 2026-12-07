@@ -6,6 +6,11 @@ import './Challenge.css'
 import { challenges } from './challenges'
 import { useGame } from './GameContext'
 import RoomScene from './RoomScene'
+import Workstation from './components/Workstation'
+import CheckList from './CheckList'
+import SaveSlots from './Load'
+import Leaderboard from './Leaderboard'
+
 
 const ROOMS = {
     office: {
@@ -120,13 +125,17 @@ const ROOMS = {
 export default function Game() {
     const navigate = useNavigate()
     const { gameState, setGameState } = useGame()
+    const [desktop, setDesktop] = useState(null)
     const [message, setMessage] = useState('')
     const [showList, setShowList] = useState(false)
+    const [showLoad, setShowLoad] = useState(false)
+    const [showChecklist, setShowChecklist] = useState(false)
+    const [showLeaderboard, setShowLeaderboard] = useState(false)
 
     const completed = gameState.progress.completedChallenges
     const roomKey = gameState.progress.currentRoom ?? 'office'
     const room = ROOMS[roomKey] ?? ROOMS.office
-    const escaped = completed.length === challenges.length
+    const escaped = challenges.every(c => completed.includes(c.id))
 
     function setRoom(to) {
         setGameState((prev) => ({
@@ -141,7 +150,7 @@ export default function Game() {
 
         if (spot.type === 'challenge') {
             const c = challenges.find((ch) => ch.id === spot.id)
-            if (c) navigate(c.route)
+            if (c) { setShowList(false); setDesktop(c.id) }
             return
         }
 
@@ -154,61 +163,115 @@ export default function Game() {
         setRoom(spot.to)
     }
 
-    return (
-        <div className="challengePage">
-            <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
-                <RoomScene
-                    key={roomKey}
-                    url={room.url}
-                    lightingUrl={room.lightingUrl}
-                    areaLights={room.areaLights}
-                    view={room.view}
-                    settings={room.settings}
-                    names={Object.keys(room.hotspots)}
-                    onInteract={handleInteract}
-                />
-            </div>
+   
+return (
+    <div className="challengePage">
+        <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
+            <RoomScene
+                key={roomKey}
+                url={room.url}
+                lightingUrl={room.lightingUrl}
+                areaLights={room.areaLights}
+                view={room.view}
+                settings={room.settings}
+                names={Object.keys(room.hotspots)}
+                onInteract={handleInteract}
+            />
+        </div>
 
-            <div style={{ position: 'relative', zIndex: 1, pointerEvents: 'none' }}>
-                <header className="challengeHeader" style={{ pointerEvents: 'auto' }}>
-                    <h1>Securescape</h1>
-                    <Button className="challengeButton" onClick={() => setShowList(!showList)}>
-                        {showList ? 'Hide list' : 'Challenge list'}
+
+        <div style={{ position: 'relative', zIndex: 10 }}>
+            <header className="challengeHeader">
+                <h1>Securescape</h1>
+
+                <div className="gameMenuButtons">
+                    <Button className="challengeButton" onClick={() => navigate('/profile')}>
+                        User Profile
                     </Button>
+
+                    <Button className="challengeButton" onClick={() => setShowLeaderboard(true)}>
+                        Leaderboard
+                    </Button>
+
+                    <Button className="challengeButton" onClick={() => setShowLoad(true)}>
+                        Load/Save
+                    </Button>
+
+                    <Button className="challengeButton" onClick={() => setShowChecklist(true)}>
+                        Challenges Completed
+                    </Button>
+
+                    <Button className="challengeButton" onClick={() => setShowList(!showList)}>
+                        {showList ? 'Hide list' : 'Challenge List'}
+                    </Button>
+
                     <Button className="challengeButton" onClick={() => navigate('/App')}>
                         Home
                     </Button>
-                </header>
+                </div>
+            </header>
 
-                <p style={{ pointerEvents: 'auto', margin: '8px 16px', color: 'white' }}>
-                    {escaped
-                        ? 'You escaped! All challenges complete.'
-                        : `${completed.length} of ${challenges.length} complete. ${message}`}
-                </p>
+            <p style={{ margin: '8px 16px', color: '#19dc20' }}>
+                {escaped
+                    ? 'You escaped! All challenges complete.'
+                    : `${completed.length} of ${challenges.length} complete. ${message}`}
+            </p>
 
-                {showList && (
-                    <main className="challengeContent" style={{ pointerEvents: 'auto' }}>
-                        <div className="hubGrid">
-                            {challenges.map((c) => {
-                                const done = completed.includes(c.id)
+            {showList && (
+                <main className="challengeContent">
+                    <div className="hubGrid">
+                        {challenges
+                            .filter(c => Object.values(room.hotspots).some(spot => spot.id === c.id))
+                            .map((c) => {
+                                const done = completed.includes(c.id);
+
                                 return (
                                     <div key={c.id} className={`hubCard ${done ? 'done' : ''}`}>
                                         <h3>{c.title}</h3>
                                         <p className="concept">{c.concept}</p>
+
                                         {done && <span className="badge-done">Completed</span>}
+
                                         <Button
                                             className="challengeButton"
-                                            onClick={() => navigate(c.route)}
+                                            onClick={() => {
+                                                setShowList(false);
+                                                setDesktop(c.id);
+                                            }}
                                         >
                                             {done ? 'Play again' : 'Start'}
                                         </Button>
                                     </div>
-                                )
+                                );
                             })}
-                        </div>
-                    </main>
-                )}
-            </div>
+                    </div>
+                </main>
+            )}
         </div>
-    )
+
+      
+        {showChecklist && (
+            <CheckList onClose={() => setShowChecklist(false)} />
+        )}
+
+        {showLoad && (
+            <SaveSlots onClose={() => setShowLoad(false)} />
+        )}
+
+        {showLeaderboard && (
+            <Leaderboard onClose={() => setShowLeaderboard(false)} />
+        )}
+
+       
+        {desktop && (
+            <Workstation
+                key={desktop}
+                id={desktop}
+                onClose={() => setDesktop(null)}
+            />
+        )}
+
+    </div>
+);
+
 }

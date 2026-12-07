@@ -1,5 +1,7 @@
 
 import { createContext, useContext, useState } from 'react';
+import { completeChallenge } from './progress';
+
 
 const GameContext = createContext();
 
@@ -40,6 +42,11 @@ export function GameProvider({ children }) {
         };
     });
 
+    // NEW: Centralized challenge completion
+    function finishChallenge(id, score) {
+        setGameState((prev) => completeChallenge(prev, id, score));
+    }
+
     function saveGame(slot) {
     const saveData = {
         ...gameState,
@@ -72,7 +79,6 @@ export function GameProvider({ children }) {
         };
 
         localStorage.setItem("saveSlots", JSON.stringify(updatedSlots));
-
         setSaveSlots(updatedSlots);
     }
 
@@ -83,8 +89,7 @@ export function GameProvider({ children }) {
             saveSlots,
             saveGame,
             loadGame,
-            deleteSave
-        }}>
+            deleteSave}}>
             {children}
         </GameContext.Provider>
     );

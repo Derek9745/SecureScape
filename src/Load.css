@@ -288,3 +288,22 @@
     font-size: 14px;
     margin-bottom: 16px;
 }
+
+.deleteButton {
+    background: transparent;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.deleteButton:hover:not(:disabled) {
+    background: #dc3545;
+    color: white;
+}
+
+.deleteButton:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}

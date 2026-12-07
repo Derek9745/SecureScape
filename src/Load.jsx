@@ -10,7 +10,7 @@ const saveSlots = [
 ];
 
 function SaveSlots({ onClose }) {
-    const { saveSlots: savedGames, saveGame, loadGame } = useGame();
+    const { saveSlots: savedGames, saveGame, loadGame, deleteSave } = useGame();
     const [message, setMessage] = useState('');
 
     useEffect(() => {
@@ -31,6 +31,11 @@ function SaveSlots({ onClose }) {
         loadGame(slotName);
         onClose();
     };
+
+    const handleDelete = (slotName) => {
+    deleteSave(slotName);
+    setMessage('Save deleted successfully!');
+};
 
     return (
         <div className="loadOverlay">
@@ -72,19 +77,9 @@ function SaveSlots({ onClose }) {
                                     </div>
 
                                     <div className="saveActions">
-                                        <button
-                                            className="loadButton"
-                                            disabled={!savedGame}
-                                            onClick={() => handleLoad(slotName)}
-                                        >
-                                            Load
-                                        </button>
-                                        <button
-                                            className="saveButton"
-                                            onClick={() => handleSave(slotName)}
-                                        >
-                                            Save
-                                        </button>
+                                        <button className="loadButton"onClick={() => handleLoad(slotName)}>Load</button>
+                                        <button className="saveButton"onClick={() => handleSave(slotName)}>Save</button>
+                                        <button className="deleteButton" disabled={!savedGame} onClick={() => handleDelete(slotName)}>Delete</button>
                                     </div>
                                 </div>
                             );

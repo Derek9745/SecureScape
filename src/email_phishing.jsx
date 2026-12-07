@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Carousel from 'react-bootstrap/Carousel'
 import Offcanvas from 'react-bootstrap/Offcanvas'
 import Button from 'react-bootstrap/Button'
@@ -11,6 +11,7 @@ import email4 from './assets/emailex4.jpg'
 import { OffcanvasBody } from 'react-bootstrap'
 import { useGame } from './GameContext'
 
+
 export default function Email_phishing() {
     const navigate = useNavigate()
     const [show, setShow] = useState(false)
@@ -20,34 +21,22 @@ export default function Email_phishing() {
     const [gotClicked2, setClicked2] = useState(false)
     const [gotClicked3, setClicked3] = useState(false)
     const [gotClicked4, setClicked4] = useState(false)
-    const { setGameState } = useGame()
+    const {setGameState } = useGame()
 
 
     const handleClick1 = () => setClicked1(true)
     const handleClick2 = () => setClicked2(true)
     const handleClick3 = () => setClicked3(true)
     const handleClick4 = () => {
-        setClicked4(true)
+    setClicked4(true);
 
-        setGameState((prev) => {
-            const completed = prev.progress.completedChallenges;
+    //assign different values based upon if you previously got an answer wrong
+    const score = gotClicked1 || gotClicked2 || gotClicked3 ? 50 : 100
 
-            if (completed.includes('email_phishing')) {
-                return prev;
-            }
-
-            return {
-                ...prev,
-                progress: {
-                    ...prev.progress,
-                    completedChallenges: [
-                    ...completed,
-                    'email_phishing'
-                    ]
-                }
-            };
-        });
-    };
+    setGameState((prev) =>
+        completeChallenge(prev, 'email_phishing', score)
+    );
+};
     
 
 
@@ -59,7 +48,7 @@ export default function Email_phishing() {
 
         <Button
           className="challengeButton"
-          onClick={() => navigate('/App')}
+          onClick={() => navigate('/Game')}
         >
           Return to Game
         </Button>

@@ -433,3 +433,17 @@
     padding: 14px 16px;
   }
 }
+.gameMenuButtons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.challengeHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 25px;
+}

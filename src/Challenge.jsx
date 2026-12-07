@@ -5,21 +5,20 @@ import Button from 'react-bootstrap/Button';
 import './email_phishing.css';
 import './Challenge.css';
 import { getChallenge } from './challenges';
+import { completeChallenge } from './progress';
 import { useGame } from './GameContext';
 
 export default function Challenge() {
     const { id } = useParams();
     const navigate = useNavigate();
     const challenge = getChallenge(id);
-
     const [index, setIndex] = useState(0);
     const [tried, setTried] = useState([]);
     const [firstTry, setFirstTry] = useState(0);
     const [missed, setMissed] = useState(false);
     const [finished, setFinished] = useState(false);
     const [score, setScore] = useState(0);
-
-    const { gameState, setGameState } = useGame();
+    const { setGameState } = useGame();
 
     if (!challenge || !challenge.questions) {
         return (
@@ -65,32 +64,7 @@ export default function Challenge() {
             return;
         }
 
-        const alreadyCompleted = gameState.progress.completedChallenges.includes(challenge.id);
-        const previousScore = gameState.progress.challengeScores[challenge.id] || 0;
-
-        let newTotalScore = gameState.player.totalScore + finalScore;
-
-        if (alreadyCompleted) {
-            newTotalScore = gameState.player.totalScore + finalScore - previousScore;
-        }
-
-        setGameState({
-            ...gameState,
-            player: {
-                ...gameState.player,
-                totalScore: newTotalScore
-            },
-            progress: {
-                ...gameState.progress,
-                completedChallenges: alreadyCompleted
-                    ? gameState.progress.completedChallenges
-                    : [...gameState.progress.completedChallenges, challenge.id],
-                challengeScores: {
-                    ...gameState.progress.challengeScores,
-                    [challenge.id]: finalScore
-                }
-            }
-        });
+        setGameState(prev => completeChallenge(prev, challenge.id, finalScore));
 
         setFinished(true);
     };
